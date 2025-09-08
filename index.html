@@ -1,0 +1,1018 @@
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>volleyballmsk - Запись на волейбольные тренировки</title>
+    <style>
+        /* Общие стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Хедер */
+        header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #e1306c;
+        }
+
+        .logo-icon {
+            margin-right: 10px;
+            font-size: 32px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav ul li a:hover {
+            color: #e1306c;
+        }
+
+        .cta-button {
+            background: #e1306c;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .cta-button:hover {
+            background: #c13568;
+        }
+
+        /* Герой секция */
+        .hero {
+            padding: 100px 0 60px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: #1e293b;
+        }
+
+        .hero h1 span {
+            color: #e1306c;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #64748b;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .primary-button {
+            background: #e1306c;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .primary-button:hover {
+            background: #c13568;
+        }
+
+        .secondary-button {
+            border: 2px solid #e1306c;
+            color: #e1306c;
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .secondary-button:hover {
+            background: rgba(225, 48, 108, 0.1);
+        }
+
+        .app-preview {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .app-preview img {
+            width: 100%;
+            border-radius: 16px;
+        }
+
+        /* Секции */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1e293b;
+            margin-bottom: 16px;
+        }
+
+        .section-title p {
+            font-size: 18px;
+            color: #64748b;
+        }
+
+        /* Возможности */
+        .features {
+            background: white;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 16px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            background: #fce8f0;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: #e1306c;
+            font-size: 24px;
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: #1e293b;
+        }
+
+        .feature-card p {
+            color: #64748b;
+        }
+
+        /* Как это работает */
+        .how-it-works {
+            position: relative;
+        }
+
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            position: relative;
+        }
+
+        .step {
+            position: relative;
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border-left: 4px solid #e1306c;
+        }
+
+        .step-number {
+            background: #fce8f0;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            color: #e1306c;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        .step h3 {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: #1e293b;
+        }
+
+        .step p {
+            color: #64748b;
+        }
+
+        /* Расписание */
+        .schedule {
+            background: white;
+        }
+
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .game-card {
+            background: #f8fafc;
+            padding: 24px;
+            border-radius: 16px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .game-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 16px;
+        }
+
+        .game-time {
+            background: #fce8f0;
+            color: #e1306c;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .game-tags {
+            display: flex;
+            gap: 8px;
+        }
+
+        .game-tag {
+            background: #f1f5f9;
+            color: #64748b;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .game-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #1e293b;
+        }
+
+        .game-info {
+            display: flex;
+            align-items: center;
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .game-info i {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+
+        .game-button {
+            width: 100%;
+            background: #e1306c;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .game-button:hover {
+            background: #c13568;
+        }
+
+        /* Цены */
+        .pricing {
+            text-align: center;
+        }
+
+        .pricing-card {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .pricing-price {
+            font-size: 56px;
+            font-weight: 800;
+            color: #e1306c;
+            margin-bottom: 8px;
+        }
+
+        .pricing-period {
+            color: #64748b;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .pricing-features li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+        }
+
+        .pricing-features li i {
+            color: #10b981;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+
+        /* Отзывы */
+        .testimonials {
+            background: white;
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .testimonial-card {
+            background: #f8fafc;
+            padding: 30px;
+            border-radius: 16px;
+            position: relative;
+        }
+
+        .testimonial-card:before {
+            content: """;
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 80px;
+            color: #e2e8f0;
+            font-family: Georgia, serif;
+            line-height: 1;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #fce8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #e1306c;
+            font-weight: bold;
+        }
+
+        .testimonial-name {
+            font-weight: 600;
+            color: #1e293b;
+        }
+
+        .testimonial-role {
+            font-size: 14px;
+            color: #64748b;
+        }
+
+        .testimonial-text {
+            color: #64748b;
+            font-style: italic;
+            line-height: 1.8;
+        }
+
+        /* Контакты */
+        .contact {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .contact-form, .contact-info {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #1e293b;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-group textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            width: 100%;
+            background: #e1306c;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-button:hover {
+            background: #c13568;
+        }
+
+        .contact-info h3 {
+            font-size: 22px;
+            margin-bottom: 24px;
+            color: #1e293b;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: #fce8f0;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #e1306c;
+        }
+
+        .contact-text h4 {
+            font-weight: 600;
+            color: #1e293b;
+            margin-bottom: 4px;
+        }
+
+        .contact-text p {
+            color: #64748b;
+        }
+
+        /* Футер */
+        footer {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+        }
+
+        .footer-logo i {
+            margin-right: 10px;
+            color: #f56e98;
+        }
+
+        .footer-about {
+            color: #94a3b8;
+            line-height: 1.8;
+        }
+
+        .footer-column h4 {
+            color: white;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #f56e98;
+        }
+
+        .download-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .download-button {
+            display: flex;
+            align-items: center;
+            background: #0f172a;
+            color: white;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .download-button:hover {
+            background: #1e293b;
+        }
+
+        .download-button i {
+            margin-right: 10px;
+            font-size: 20px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 992px) {
+            .features-grid, .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .steps {
+                grid-template-columns: 1fr;
+            }
+
+            .schedule-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Хедер -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-volleyball-ball logo-icon"></i>
+                    volleyballmsk
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#features">Возможности</a></li>
+                        <li><a href="#how-it-works">Как это работает</a></li>
+                        <li><a href="#schedule">Расписание</a></li>
+                        <li><a href="#pricing">Цены</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </nav>
+                <a href="#" class="cta-button">Скачать приложение</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Герой секция -->
+    <section class="hero">
+        <div class="container">
+            <h1>Ваш идеальный партнер по <span>волейбольным тренировкам</span></h1>
+            <p>Управляйте расписанием, записывайтесь на игры и находите новых партнеров по волейболу в одном приложении</p>
+            <div class="hero-buttons">
+                <a href="#" class="primary-button">Начать играть</a>
+                <a href="#" class="secondary-button">Посмотреть расписание</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Возможности -->
+    <section id="features" class="features">
+        <div class="container">
+            <div class="section-title">
+                <h2>Почему выбирают volleyballmsk</h2>
+                <p>Все необходимые инструменты для организации вашей волейбольной игры в одном удобном приложении</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>Умное расписание</h3>
+                    <p>Всегда в курсе предстоящих тренировок и игр, с возможностью быстрой записи и уведомлениями о изменениях</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Сообщество игроков</h3>
+                    <p>Находите новых партнеров, смотрите кто уже записался и стройте свою игровую стратегию</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Система рейтинга</h3>
+                    <p>Отслеживайте свой прогресс, повышайте уровень и соревнуйтесь с лучшими игроками Москвы</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Как это работает -->
+    <section id="how-it-works" class="how-it-works">
+        <div class="container">
+            <div class="section-title">
+                <h2>Как это работает</h2>
+                <p>Простые шаги к вашей следующей тренировке</p>
+            </div>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Выберите тренировку</h3>
+                    <p>Просмотрите расписание, выберите подходящее время и уровень сложности для вашей игры</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Запишитесь</h3>
+                    <p>Нажмите кнопку "Записаться" и получите подтверждение. Мы напомним вам о предстоящей тренировке</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Играйте и побеждайте</h3>
+                    <p>Приходите вовремя, переобувайтесь и наслаждайтесь игрой с новыми партнерами по команде</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Расписание -->
+    <section id="schedule" class="schedule">
+        <div class="container">
+            <div class="section-title">
+                <h2>Ближайшие тренировки</h2>
+                <p>Запишитесь на предстоящие мероприятия</p>
+            </div>
+            <div class="schedule-grid">
+                <div class="game-card">
+                    <div class="game-header">
+                        <div class="game-time">20:00</div>
+                        <div class="game-tags">
+                            <span class="game-tag">Лайт</span>
+                            <span class="game-tag">Медиум</span>
+                        </div>
+                    </div>
+                    <h3 class="game-title">Классика, Игровая</h3>
+                    <div class="game-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Революционная, 171</span>
+                    </div>
+                    <div class="game-info">
+                        <i class="fas fa-users"></i>
+                        <span>0 мест из 18</span>
+                    </div>
+                    <button class="game-button">Записаться в резерв</button>
+                </div>
+                <div class="game-card">
+                    <div class="game-header">
+                        <div class="game-time">20:00</div>
+                        <div class="game-tags">
+                            <span class="game-tag">Лайт</span>
+                            <span class="game-tag">Медиум</span>
+                        </div>
+                    </div>
+                    <h3 class="game-title">Классика, Игровая</h3>
+                    <div class="game-info">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Комсомольская, 16/1</span>
+                    </div>
+                    <div class="game-info">
+                        <i class="fas fa-users"></i>
+                        <span>0 мест из 18</span>
+                    </div>
+                    <button class="game-button">Записаться в резерв</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Цены -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Цены на участие</h2>
+                <p>Доступные цены для всех любителей волейбола</p>
+            </div>
+            <div class="pricing-card">
+                <div class="pricing-price">400 ₽</div>
+                <div class="pricing-period">за одно занятие</div>
+                <ul class="pricing-features">
+                    <li><i class="fas fa-check"></i> Доступ ко всем игровым залам</li>
+                    <li><i class="fas fa-check"></i> Участие в организованных играх</li>
+                    <li><i class="fas fa-check"></i> Система рейтинга и достижений</li>
+                    <li><i class="fas fa-check"></i> Уведомления о предстоящих играх</li>
+                </ul>
+                <button class="game-button">Купить разовое посещение</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>Что говорят наши игроки</h2>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ПС</div>
+                        <div>
+                            <div class="testimonial-name">Полина Степанова</div>
+                            <div class="testimonial-role">Лайт Pro</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">Отличное приложение! Теперь я всегда знаю, когда и где проходят игры. Удобная система записи и отличные партнеры по команде.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">ИМ</div>
+                        <div>
+                            <div class="testimonial-name">Ильназ Муллабаев</div>
+                            <div class="testimonial-role">Медиум</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">Постоянно пользуюсь приложением для записи на тренировки. Уведомления помогают не пропускать интересные игры.</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="testimonial-avatar">МА</div>
+                        <div>
+                            <div class="testimonial-name">Марина Ахмадеева</div>
+                            <div class="testimonial-role">Лайт</div>
+                        </div>
+                    </div>
+                    <p class="testimonial-text">Сначала была скептична, но приложение реально упростило процесс записи. Теперь играю намного чаще!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Свяжитесь с нами</h2>
+                <p>Готовы начать играть? Мы поможем вам с любыми вопросами</p>
+            </div>
+            <div class="contact">
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label for="name">Имя</label>
+                            <input type="text" id="name" placeholder="Ваше имя">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" placeholder="Ваш email">
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Сообщение</label>
+                            <textarea id="message" placeholder="Ваше сообщение"></textarea>
+                        </div>
+                        <button type="submit" class="submit-button">Отправить сообщение</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <h3>Контактная информация</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Адреса залов</h4>
+                            <p>Революционная, 171</p>
+                            <p>Комсомольская, 16/1</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Телефон</h4>
+                            <p>+7 (495) 123-45-67</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4>Режим работы</h4>
+                            <p>Пн-Пт: 18:00 - 23:00</p>
+                            <p>Сб-Вс: 10:00 - 23:00</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-volleyball-ball"></i>
+                        volleyballmsk
+                    </div>
+                    <p class="footer-about">Лучшее приложение для организации волейбольных игр в Москве. Найдите своих партнеров и играйте чаще!</p>
+                </div>
+                <div>
+                    <h4>О проекте</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">О нас</a></li>
+                        <li><a href="#">Возможности</a></li>
+                        <li><a href="#">Расписание</a></li>
+                        <li><a href="#">Цены</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Поддержка</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Помощь</a></li>
+                        <li><a href="#">Контакты</a></li>
+                        <li><a href="#">Правила</a></li>
+                        <li><a href="#">Частые вопросы</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Скачать</h4>
+                    <div class="download-buttons">
+                        <a href="#" class="download-button">
+                            <i class="fab fa-apple"></i>
+                            <span>App Store</span>
+                        </a>
+                        <a href="#" class="download-button">
+                            <i class="fab fa-google-play"></i>
+                            <span>Google Play</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 volleyballmsk. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
